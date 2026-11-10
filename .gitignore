@@ -18,7 +18,8 @@ pnpm-debug.log*
 .env.production
 .dev.vars
 
-# cloudflare (worker-configuration.d.ts is committed so `astro check` works in CI)
+# cloudflare (pnpm check regenerates binding types)
+.cloudflare/
 .wrangler/
 
 # macOS-specific files

@@ -8,7 +8,7 @@ Personal portfolio and blog, built with [Astro](https://astro.build) and deploye
 - **🎨 Syntax Highlighting** — Shiki with dual `vitesse-light` / `vitesse-dark` themes
 - **💻 GitHub Integration** — contribution heatmap and repository list, fetched client-side and cached in `localStorage`
 - **🌗 Dark Mode** — theme switching with system preference detection, applied before first paint
-- **🔤 Local Fonts** — Geist and Geist Mono, self-hosted and optimized through Astro's font pipeline
+- **🔤 Local Fonts** — self-hosted Geist derivatives, manually subset and verified with exact pixel comparisons
 - **🔍 SEO** — automatic sitemap, RSS feed, canonical URLs, and per-page metadata
 - **📅 Annual Recaps** — year-by-year development metrics, highlights, and reflections
 - **📊 Page View API** — Cloudflare Worker endpoints backed by Upstash Redis
@@ -19,7 +19,7 @@ Personal portfolio and blog, built with [Astro](https://astro.build) and deploye
 | | |
 |---|---|
 | Framework | Astro 7 |
-| Runtime / Hosting | Cloudflare Workers via `@astrojs/cloudflare` |
+| Runtime / Hosting | Cloudflare Workers via `@astrojs/cloudflare` v15 beta and `cf` |
 | Styling | Tailwind CSS v4 (CSS-first, via `@tailwindcss/vite`) |
 | Content | `@astrojs/mdx` + content collections |
 | Language | TypeScript |
@@ -30,7 +30,7 @@ Personal portfolio and blog, built with [Astro](https://astro.build) and deploye
 
 ### Prerequisites
 
-- Node.js 22.12 or newer
+- Node.js 22.23+, 24.22+, or 26.12+ (supported by `cf`)
 - pnpm
 
 ### Installation
@@ -98,55 +98,72 @@ src/
 ## 🔧 Available Scripts
 
 ```bash
-pnpm dev        # Start the dev server
-pnpm build      # Build the static site to dist/
+pnpm dev        # Start Astro through cf in the Workers runtime
+pnpm build      # Build to .cloudflare/output/v0/
 pnpm preview    # Preview a completed build in the Workers runtime
-pnpm deploy     # Build and deploy with Wrangler
+pnpm deploy     # Build and deploy with cf
 pnpm cf-typegen # Regenerate Cloudflare binding types
-pnpm check      # Type-check with astro check
+pnpm check      # Regenerate binding/runtime types and run astro check
 pnpm lint       # Run oxlint
 pnpm fmt        # Run oxfmt
 ```
 
-> `astro check` relies on generated types in `.astro/`. If they're missing or stale, run `pnpm astro sync` first.
+> `pnpm check` generates Cloudflare types in `.cloudflare/types/` before running Astro's checker. Development and production builds also generate these types automatically.
+
+### Font maintenance
+
+Font processing is manual and is never part of `pnpm build`:
+
+```bash
+pnpm build
+uv run scripts/fonts/optimize.py --rendered-root .cloudflare/output/v0/workers/default/assets
+pnpm build
+```
+
+Rerun after content (including fetched tweets), component/CSS typography, OpenType settings, or source font changes. Review the generated binaries/CSS/manifest and repeat the pixel checks before committing them. Keep `src/assets/fonts/Geist/` as the immutable source. [Font measurements, pixel evidence, rejected split candidates, and full rerun instructions](docs/fonts/README.md).
 
 ## 🚢 Cloudflare Deployment
 
 The site uses the Astro Cloudflare adapter. Content pages are prerendered during the build, while `/api/views` and `/api/views/:path` run on Cloudflare Workers.
 
-[`wrangler.jsonc`](wrangler.jsonc) configures:
+[`cloudflare.config.ts`](cloudflare.config.ts) configures:
 
-- the `raulcarini.dev` custom domain
+- the `raulcarini.dev` and `www.raulcarini.dev` custom domains
 - separate read and write rate-limit bindings for the page-view API
 - Worker observability
 - the `nodejs_compat` compatibility flag
+- the required Upstash secret bindings
 
-For local development, copy `.env.example` to `.dev.vars` and provide the Upstash REST credentials. The adapter uses Node.js to prerender static pages during development and builds because `prerenderEnvironment` is set to `"node"`. On-demand routes such as the page-view API still run in Cloudflare's `workerd` runtime. After building, `pnpm preview` runs the completed Worker bundle locally in `workerd`.
+For local development, copy `.env.example` to `.dev.vars` and provide the Upstash REST credentials. The adapter prerenders static pages in Cloudflare's `workerd` runtime, and the page-view API runs in the same runtime. After building, `pnpm preview` runs the completed Worker bundle locally in `workerd`.
 
-Authenticate Wrangler and add the production secrets once:
+The migration uses the beta `cf` CLI and Astro Cloudflare adapter v15. The original `wrangler.jsonc` is retained for rollback until the first successful production deployment with `cf`; `cf` ignores it. Remove it after validating that deployment.
+
+Authenticate with Cloudflare:
 
 ```bash
-pnpm wrangler login
-pnpm wrangler secret put UPSTASH_REDIS_REST_URL
-pnpm wrangler secret put UPSTASH_REDIS_REST_TOKEN
+pnpm exec cf auth login
 ```
 
-Deploy the site:
+Validate deployment without uploading anything, then deploy. Existing production secrets stay attached to the same Worker:
 
 ```bash
+pnpm exec cf deploy --dry-run
 pnpm deploy
 ```
 
-When Cloudflare bindings change, update the generated types before checking the project:
+For a new Worker, or when rotating credentials, provide an ignored environment file containing `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`:
 
 ```bash
-pnpm cf-typegen
-pnpm check
+pnpm exec cf deploy --secrets-file .dev.vars
 ```
+
+Run `pnpm check` after changing bindings. Use `pnpm cf-typegen` to regenerate types independently. The pnpm override for `@emnapi/runtime` keeps Astro's checker on the stable runtime compatible with its emnapi core.
 
 ## 📄 License
 
 Open source under the [MIT License](LICENSE).
+
+Font sources and derivatives use the [SIL Open Font License](src/assets/fonts/Geist/OFL.txt).
 
 ## 🤝 Contributing
 

@@ -1,3 +1,7 @@
+# astro2tsx uses emnapi core 1.x and cannot run against the 2.x beta runtime.
+overrides:
+  "@emnapi/runtime": "1.11.3"
+
 allowBuilds:
   esbuild: true
   sharp: true
