@@ -3,7 +3,19 @@
 // all pages through the use of the <BaseHead /> component.
 import "../styles/global.css";
 import { SITE_TITLE } from "../consts";
-import { Font } from "astro:assets";
+import sansFont from "../assets/fonts/optimized/sans.woff2?url";
+import monoFont from "../assets/fonts/optimized/mono.woff2?url";
+import generatedFontFaces from "../styles/fonts.css?raw";
+
+// Keep the previous inline font declarations and exact fallback metric precision.
+// CSS minification otherwise rounds size-adjust/ascent-override in WebKit.
+const fontFaces = [
+    ["sans", sansFont],
+    ["mono", monoFont],
+].reduce(
+    (css, [name, url]) => css.replaceAll(`../assets/fonts/optimized/${name}.woff2`, url),
+    generatedFontFaces,
+);
 
 interface Props {
     title: string;
@@ -66,8 +78,9 @@ const brandedTitle =
 />
 <meta name="generator" content={Astro.generator} />
 
-<Font cssVariable="--font-geist" preload />
-<Font cssVariable="--font-geist-mono" />
+<!-- Preserve the original preload behavior. Split candidates failed WebKit's pixel gate. -->
+<style is:inline set:html={fontFaces} />
+<link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />

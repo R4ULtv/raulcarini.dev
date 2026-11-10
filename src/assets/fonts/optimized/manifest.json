@@ -1,0 +1,645 @@
+{
+  "fontTools": "4.60.1",
+  "sourceFiles": [
+    {
+      "file": "src/cloudflare.d.ts",
+      "sha256": "e6d113f2539d9d2621f3b7e959e9ebaae52ad0cab72ecfd94e8667b2e2ab936b"
+    },
+    {
+      "file": "src/components/BaseHead.astro",
+      "sha256": "ae01acedcae25a7de5995aac362c052352f860dcf05251f6d87664c803d85092"
+    },
+    {
+      "file": "src/components/CodeCopy.astro",
+      "sha256": "ec9829b2e2d89bc7ace1cb16cb7ca85819e452b6316ac38fa8f7cf775db509cc"
+    },
+    {
+      "file": "src/components/ErrorPage.astro",
+      "sha256": "be5a8cbf7dec76cc5d630748e9b255a938d0b25f6bda4f9bc1fd2b7eb4293f1d"
+    },
+    {
+      "file": "src/components/FormattedDate.astro",
+      "sha256": "f6e33bf1341abe01f58d153316581029d6a15d25a8ad1c83b71041a75d47bfb0"
+    },
+    {
+      "file": "src/components/GitHubContributions.astro",
+      "sha256": "ce25acd4e7fa17d5d096b975badf27a46355edd431907125c77aa09b76889692"
+    },
+    {
+      "file": "src/components/GitHubRepositories.astro",
+      "sha256": "25a0e9edcc075e70668522fddcf343acfc26c0e154896f53c09d1ec634d584c8"
+    },
+    {
+      "file": "src/components/Header.astro",
+      "sha256": "a104f524f62eac24e7fbeeabc4aac3114973892b1ec8a40a6b2ce139cb006f2c"
+    },
+    {
+      "file": "src/components/HeaderLink.astro",
+      "sha256": "e90e92ba566ffb186894feffd102640849eb154a6a21491db620df03d599ec92"
+    },
+    {
+      "file": "src/components/PageViews.astro",
+      "sha256": "3b6960646291aa3d484349de28ca589967b87b68ce18d48e77c3c4ebd80b4530"
+    },
+    {
+      "file": "src/components/ProjectChip.astro",
+      "sha256": "376ffd57243fee66287245ad19253f7ca66f87d7ab551d0ced997df94815c749"
+    },
+    {
+      "file": "src/components/ShareLink.astro",
+      "sha256": "bc4e7facc011767924f0ee879f5ac04c73ee875cf46706b5dcf4650230fbc8e0"
+    },
+    {
+      "file": "src/components/ThemeSwitch.astro",
+      "sha256": "c3806491e70af5628cf5b6e8644f8ac4042d25912d93dc9c60765dc57a96ee76"
+    },
+    {
+      "file": "src/components/content/ArticleImage.astro",
+      "sha256": "cc3a1cf70251d8bc746285bbfe38dc5ebbcb8a6cad38fe3919948aa1851dd487"
+    },
+    {
+      "file": "src/components/content/Tweet.astro",
+      "sha256": "ca784e1b901f34e7a50f21b014a482709ad769f439be87c8acf4148a31f968c9"
+    },
+    {
+      "file": "src/components/content/TwitterBadge.astro",
+      "sha256": "91e423f5126c75a3da13d11e648e4c90537d48d2f644d5723533865734632c92"
+    },
+    {
+      "file": "src/components/content/YouTubeEmbed.astro",
+      "sha256": "4d0742635ce0ba990c476fbbaa0cc074038025d5b9da617d4312b2d349a2d568"
+    },
+    {
+      "file": "src/consts.ts",
+      "sha256": "e066a9277191f9fcfcb6e453d6239f73a8e73746df78d7f6a46ad71f62546a15"
+    },
+    {
+      "file": "src/content/blog/2024-developer-wrapped.mdx",
+      "sha256": "5b2878a97d0d407c7fbaa445f14dbd0a3ff96240a47dcea96353ca8ac6c16cc2"
+    },
+    {
+      "file": "src/content/blog/ai-enhanced-blog.mdx",
+      "sha256": "1d89755e6ca69f65260be1b7cc0bf3ede8fce1e4a14bf84a8045ef02dcd557d9"
+    },
+    {
+      "file": "src/content/blog/ai-price-vs-intelligence.mdx",
+      "sha256": "71b60f090a3c9e72866653c5fb66e696f9521a7edd1b9da0f89ffb0a5b6b5534"
+    },
+    {
+      "file": "src/content/blog/archive-space.mdx",
+      "sha256": "f2f40f090fa5785291e82dcc5f3cc75d417cd7459d66ef7c580c54b261f8f705"
+    },
+    {
+      "file": "src/content/blog/built-in-ai-with-chrome.mdx",
+      "sha256": "98a0bf64adb4de36c3b611b4c64a1f9b5ce22db495d1748960c1f576403fd01e"
+    },
+    {
+      "file": "src/content/blog/dynamic-social-images-with-nextjs.mdx",
+      "sha256": "dfab925c34819c35104999728dcacf9ca4530eb672fea84ce3001e6101e4e5ff"
+    },
+    {
+      "file": "src/content/blog/fixing-youtube-homepage-with-two-extensions.mdx",
+      "sha256": "f981c2735dd723467b7f3bb1130081210912f89ca20803e1c142c830af3a56cc"
+    },
+    {
+      "file": "src/content/blog/gflick.mdx",
+      "sha256": "dcb1b22f3f6c6d8804539ee020fbd3b3423c5c1e062faee17715756118de2aab"
+    },
+    {
+      "file": "src/content/blog/github-contributions.mdx",
+      "sha256": "237fe0c86b7411d7c064742998b522719c93df408e05c936f9662a9ecada9b42"
+    },
+    {
+      "file": "src/content/blog/hetzner-cloud-review.mdx",
+      "sha256": "8ac87d06166f372ba6db3a00dd4d571db30e398046464508d138d9338c03a526"
+    },
+    {
+      "file": "src/content/blog/hono-and-cloudflare-workers.mdx",
+      "sha256": "39df7cc7f7570de5529cb6e02a29ddbc43b00281a178b03858ceca1ae1843141"
+    },
+    {
+      "file": "src/content/blog/icon-picker.mdx",
+      "sha256": "ab73bcfbe3454a1a53d419c31d90520b70f23f03fd189872a2ad7e2ae9a39eac"
+    },
+    {
+      "file": "src/content/blog/image-optimization-in-the-modern-web.mdx",
+      "sha256": "5992360d199fc6ff7d4e58769382d900f234b851845d05e1fe5177763f7b6f8e"
+    },
+    {
+      "file": "src/content/blog/italian-spanish-internet-censorship.mdx",
+      "sha256": "c866d16d50f0859e056b1c4bf3e00acc54da72a058f75577221f429ffd31654d"
+    },
+    {
+      "file": "src/content/blog/lazypr.mdx",
+      "sha256": "9156285244677f0d4ad6daef0457f09f8d127de80d3aa9d4282e0e33c6440cf9"
+    },
+    {
+      "file": "src/content/blog/learn-the-web.mdx",
+      "sha256": "bac4592a922d9d67a0767aefb8857500bbc1e7b3c64f66e365687945b17126fe"
+    },
+    {
+      "file": "src/content/blog/learn-view-transitions-on-the-web.mdx",
+      "sha256": "d8cccdef4329712015d145e53c23215d77b7bbdef44091e23fcc357433200c57"
+    },
+    {
+      "file": "src/content/blog/linear-issue-tracker.mdx",
+      "sha256": "98a80a9b86cac876a7129ddf1519a99c0d88c2d9a12750fea96d5ae6c7c1360d"
+    },
+    {
+      "file": "src/content/blog/live-map.mdx",
+      "sha256": "f9fd9dadc73e134c2bd04b67f746112dbc7f62fd43738a2552d3e69929fe1f6e"
+    },
+    {
+      "file": "src/content/blog/llms-speed-test.mdx",
+      "sha256": "0d93b6f43b3aa9eb87def4419bd0df1101cbb089e311736789cc23c9727a6169"
+    },
+    {
+      "file": "src/content/blog/multi-region-r2-bucket-system.mdx",
+      "sha256": "44e3f1d3d192b8935c1fc45adbec393e15cb2bd9d4bad39cf06d62afb8523138"
+    },
+    {
+      "file": "src/content/blog/new-blog-page.mdx",
+      "sha256": "782979d4dc106f876fedef733ab4a3e3c474bc6e610d6e68e7a0dc743c7c6b68"
+    },
+    {
+      "file": "src/content/blog/optimizing-performance-in-react.mdx",
+      "sha256": "cad2804b43c270d617c4260fb20553e95558c7f2c2485d0eb9dfc7eeafe9b131"
+    },
+    {
+      "file": "src/content/blog/polar-better-stripe-alternative.mdx",
+      "sha256": "b682b89d27d129cfa0df32ca1da0a3b6d88332cc53febfe6c05c1365ccb606ba"
+    },
+    {
+      "file": "src/content/blog/rail-radar-six-months-later.mdx",
+      "sha256": "0e15a02914096283dfdda0e2011dec2892c5bff7c9609ea6f92a170bc90afa9e"
+    },
+    {
+      "file": "src/content/blog/rail-radar.mdx",
+      "sha256": "a205914d74717e8caf29850de0efd870da43b2ed7166d1da8f5d7304bc22e3a3"
+    },
+    {
+      "file": "src/content/blog/raulcarini-dev.mdx",
+      "sha256": "35d04b2c105faf7acc2c9263835d730cdb5d340e6d5537165d8fc9cbb76aa162"
+    },
+    {
+      "file": "src/content/blog/rebuilding-with-typescript-and-mdx.mdx",
+      "sha256": "73946d03408eeff551040cbf19852fc4109fbed05305bb894317f00aad3d645c"
+    },
+    {
+      "file": "src/content/blog/receive.mdx",
+      "sha256": "ca47da593ed2dc6b7c134f9e6def68a79834260aa3f1032ea7e8eaa03fc85eaf"
+    },
+    {
+      "file": "src/content/blog/rewriting-my-website-in-astro.mdx",
+      "sha256": "486b5b0925ec7bf3581fd36521d76d4bd835af8968c5afabfc1675aa08221052"
+    },
+    {
+      "file": "src/content/blog/rewriting-rail-radar-with-tanstack-start.mdx",
+      "sha256": "752875dce2739a93f632568b0431aa99b68991a45dfd4e0789b94d3b642b0f5a"
+    },
+    {
+      "file": "src/content/blog/running-llms-locally.mdx",
+      "sha256": "e65cfb00f507e6ef7bff0a16447cc49265489d52f3a0f9d942a38ba32beb3222"
+    },
+    {
+      "file": "src/content/blog/shortly.mdx",
+      "sha256": "aef02d62dd937df3f5b3b77947e0b1f246882e30e7d30b65b04aea67386b1e7b"
+    },
+    {
+      "file": "src/content/blog/spotify-web-player.mdx",
+      "sha256": "aa90a299089d74b0082fdc49e0c9f9c523a7d2b35bdb70f63e35c5725203362d"
+    },
+    {
+      "file": "src/content/blog/svgw.mdx",
+      "sha256": "d66fd2d3d20fca8c58e9cc8890c1650507b06b674a02163febd66710ccf6003f"
+    },
+    {
+      "file": "src/content/blog/tailwindcss-color-palettes.mdx",
+      "sha256": "0ecacaf3b6683cc9aa76071e65a566761942de3bbedc794208beee575549b1d1"
+    },
+    {
+      "file": "src/content/blog/texta-editor.mdx",
+      "sha256": "a629c25b467b38ba42044df7539b25c15c87c8c3113fe4000390ee326f663d99"
+    },
+    {
+      "file": "src/content/blog/the-developer-dilemmas.mdx",
+      "sha256": "1a31d6e4d66bca899f4cbef30c1c5295783e9f97cf5906fc18169474b99ed71d"
+    },
+    {
+      "file": "src/content/blog/turbopack-production-builds-nextjs.mdx",
+      "sha256": "40e47a1a67dbd09651f4f21067f812a6ef5ba8d40bed9d328d0343cafdc736b2"
+    },
+    {
+      "file": "src/content/blog/turbopack-vs-webpack.mdx",
+      "sha256": "2b4fec0c7ce1188d5b00a11d6394f8a58e6bc3cf607cec862aeadcad929096f6"
+    },
+    {
+      "file": "src/content/blog/two-days-offline.mdx",
+      "sha256": "a22b5dd4df5f6eaa612005e5ce7764965163dd66842b4fe8e09a09ed0c042d1e"
+    },
+    {
+      "file": "src/content/blog/ui-components.mdx",
+      "sha256": "9787cdb8f93494c9046c53420285a463b9adc0aca631fc608d7cf51039b59b63"
+    },
+    {
+      "file": "src/content/blog/what-are-react-server-components.mdx",
+      "sha256": "f9e56cd302c32f3d24c906d6aeba450fb968fbce216d01620da2ab85e49d1e0a"
+    },
+    {
+      "file": "src/content/blog/why-bun-will-be-default.mdx",
+      "sha256": "a6c0ca9678c7eb72700b28fe174d7b4b41ffff29ca49225531a339620f38f51d"
+    },
+    {
+      "file": "src/content/blog/why-use-uv-over-pip.mdx",
+      "sha256": "7b3c9ae523c061ec6c6c11c0f18542c07334c691b0b18f5c93db29d3b0147102"
+    },
+    {
+      "file": "src/content/blog/zed-editor.mdx",
+      "sha256": "7ba7e336dfb025062e30cd3ca3bc069728a6379a63b88664df02af771d01881b"
+    },
+    {
+      "file": "src/content.config.ts",
+      "sha256": "0f1c45ea61b2a33ad769f4773f3e7a7589a92baac95049ca86e4bd43251bb937"
+    },
+    {
+      "file": "src/data/recap.ts",
+      "sha256": "a4c848db4a46ac0cf8a0cbae4fb8a01f44d2d788a55ea97819838ede9c502bf2"
+    },
+    {
+      "file": "src/layouts/BlogPost.astro",
+      "sha256": "6d8c02cf2053a4d16e56c3c7d23fcaf5bd2a65878982bd50a0bd3bec12da2082"
+    },
+    {
+      "file": "src/lib/blog-meta.ts",
+      "sha256": "4b7bddfe42d02decd9b301220eba7e727c77ca011475c4cdcc25a259b3a87860"
+    },
+    {
+      "file": "src/lib/clipboard.ts",
+      "sha256": "74bcfa5efc06c1b2db9b4b39d563528a8b5d00073b88ceb3fed20d436595da77"
+    },
+    {
+      "file": "src/lib/date.ts",
+      "sha256": "f84e087469cf8e697e57389191f2b0cccc2a0e5d7e22d1a75db9a130cb079c83"
+    },
+    {
+      "file": "src/lib/github.ts",
+      "sha256": "1a528d3b625755b1a121ebd1234f5f575252f50b318c73f8bbf4bb6ea399489b"
+    },
+    {
+      "file": "src/lib/page-views.ts",
+      "sha256": "259a44b3d1e7f255f0d4f4fb2476b2da073865e2d289a83c248ab8891aeb46e0"
+    },
+    {
+      "file": "src/lib/post.ts",
+      "sha256": "4ebfc2cff9c3073f2e914b6488f6498da29c82a714b28cb540a3374057df45cf"
+    },
+    {
+      "file": "src/lib/rate-limit.ts",
+      "sha256": "fca88364cb2d5a104593b611630b7bdde71b6804df74e21363a9da314a237ed3"
+    },
+    {
+      "file": "src/lib/recap.ts",
+      "sha256": "1ddb52d2b7959e42f6fb40d14e1f95bb289b9d22e5883c857943ec81fe1759e5"
+    },
+    {
+      "file": "src/lib/tweet.ts",
+      "sha256": "d11b5fa5a4c7ea730844e5f7eb437b5caf1049351283b70d004761178926a463"
+    },
+    {
+      "file": "src/pages/404.astro",
+      "sha256": "593f1b2c0478b86d739be1d5b29ccf86801e4eeec6249214aa682638ee823401"
+    },
+    {
+      "file": "src/pages/500.astro",
+      "sha256": "d2cb185f22b395f5e9fa61d2c27a17c41c99019c8189833677e22f104c9eefc9"
+    },
+    {
+      "file": "src/pages/api/og/[slug].webp.ts",
+      "sha256": "f66cb55a8154d1868effa236df0598f4ba680e3558adc47e668a640a8ed5808e"
+    },
+    {
+      "file": "src/pages/api/views/[path].ts",
+      "sha256": "725a9b56138b53ecd97dc51bd7b1df7c028888e6a3f7f1b7ecec95b22529d5e1"
+    },
+    {
+      "file": "src/pages/api/views/index.ts",
+      "sha256": "6ad18e15677ef77b498dbd785449a204c933b47fb6e0826555d247661942e121"
+    },
+    {
+      "file": "src/pages/blog/[...slug].astro",
+      "sha256": "8c2f9662de2b9f0e54ce57e4fdbf0c623a08bcabf2ff4e39145326a55db61284"
+    },
+    {
+      "file": "src/pages/blog/index.astro",
+      "sha256": "fb0c77e45cf18ac91edd7f434d2aa898571dbd4922a279309faa96489ced3b21"
+    },
+    {
+      "file": "src/pages/index.astro",
+      "sha256": "1bfdc5ad918fe363dc552ebbd1cfe06bcb5d2a018ef306a7c5adff10239d5f10"
+    },
+    {
+      "file": "src/pages/recap.astro",
+      "sha256": "7e93cc0062d2a308dfc061156e126bd1a7c8f9f58f2b14e7b2fce985713c7ad6"
+    },
+    {
+      "file": "src/pages/rss.xml.js",
+      "sha256": "1e22bb5cd11fd881ee10e5fae6d1efafd31531508afb1b63e70e1bbc8a8a0d74"
+    },
+    {
+      "file": "src/styles/global.css",
+      "sha256": "08f6fa236894495e8ce73d18ab4e1e5e4341343246a6ed974319388a502bdaef"
+    },
+    {
+      "file": "src/styles/typeset.css",
+      "sha256": "608abe2c7b4d42f03ce6863a1781c34dc329ba0e0a78abf8ddfa5606f182a810"
+    }
+  ],
+  "htmlPages": 50,
+  "policyFeatures": [
+    "ccmp",
+    "locl",
+    "rlig",
+    "rvrn",
+    "rclt",
+    "calt",
+    "liga",
+    "clig",
+    "kern",
+    "mark",
+    "mkmk",
+    "tnum"
+  ],
+  "usedUnicode": "U+0009-000A,U+0020-007E,U+00AD,U+00B0,U+00B7,U+00FC,U+2010,U+2013-2014,U+2018-2019,U+201C-201D,U+2022,U+2026,U+20AC,U+2192,U+2318,U+2500,U+2502,U+2514,U+251C,U+25AA,U+25CF,U+25E6,U+2726,U+1F605",
+  "loadingMode": "single (pixel gate)",
+  "fonts": [
+    {
+      "source": "src/assets/fonts/Geist/Geist.woff2",
+      "sha256": "830659b0aaff9a43aec0132aa01e0749d386d45db75c8a0db2a334603b2495e7",
+      "beforeBytes": 29128,
+      "beforeGlyphs": 593,
+      "beforeAxes": {
+        "wght": [
+          400.0,
+          400.0,
+          700.0
+        ]
+      },
+      "beforeFeatures": {
+        "GSUB": [
+          "aalt",
+          "case",
+          "ccmp",
+          "dlig",
+          "dnom",
+          "frac",
+          "liga",
+          "locl",
+          "numr",
+          "ordn",
+          "pnum",
+          "sinf",
+          "ss01",
+          "ss02",
+          "ss03",
+          "ss04",
+          "ss05",
+          "ss06",
+          "ss07",
+          "ss08",
+          "ss09",
+          "ss10",
+          "ss11",
+          "subs",
+          "sups",
+          "tnum"
+        ],
+        "GPOS": [
+          "kern"
+        ]
+      },
+      "missingLatin": "U+00AD,U+0114-0115,U+012C-012D,U+0138,U+013F-0140,U+0149,U+014E-014F,U+017F",
+      "unsupportedUsed": "U+0009-000A,U+00AD,U+2010,U+2318,U+2500,U+2502,U+2514,U+251C,U+25AA,U+25CF,U+25E6,U+2726,U+1F605",
+      "promotedForKerning": "U+00A1-00A2,U+00A5,U+00A9-00AC,U+00B1,U+00BA-00BB,U+00BF-0113,U+0116-012B,U+012E-0137,U+0139-013E,U+0141-0148,U+014A-014D,U+0150-017E",
+      "files": [
+        {
+          "file": "sans.woff2",
+          "servedByDefault": true,
+          "bytes": 20628,
+          "glyphs": 379,
+          "characters": 317,
+          "axes": {
+            "wght": [
+              400.0,
+              400.0,
+              700.0
+            ]
+          },
+          "features": {
+            "GSUB": [
+              "ccmp",
+              "liga",
+              "locl",
+              "tnum"
+            ],
+            "GPOS": [
+              "kern"
+            ]
+          },
+          "unicodeRange": "U+0020-007E,U+00A0-00AC,U+00AE-0113,U+0116-012B,U+012E-0137,U+0139-013E,U+0141-0148,U+014A-014D,U+0150-017E,U+2013-2014,U+2018-2019,U+201C-201D,U+2022,U+2026,U+20AC,U+2192",
+          "declaredUnicodeRange": null,
+          "outlineOrAdvanceDifferences": {
+            "400": 0,
+            "500": 0,
+            "600": 0
+          }
+        },
+        {
+          "file": "sans-core.woff2",
+          "servedByDefault": false,
+          "bytes": 19004,
+          "glyphs": 357,
+          "characters": 298,
+          "axes": {
+            "wght": [
+              400.0,
+              400.0,
+              700.0
+            ]
+          },
+          "features": {
+            "GSUB": [
+              "ccmp",
+              "liga",
+              "locl",
+              "tnum"
+            ],
+            "GPOS": [
+              "kern"
+            ]
+          },
+          "unicodeRange": "U+0020-007E,U+00A0-00A2,U+00A5,U+00A9-00AC,U+00B1,U+00B7,U+00BA-00BB,U+00BF-0113,U+0116-012B,U+012E-0137,U+0139-013E,U+0141-0148,U+014A-014D,U+0150-017E,U+2010,U+2013-2014,U+2018-2019,U+201C-201D,U+2022,U+2026",
+          "declaredUnicodeRange": "U+0020-007E,U+00A0-00A2,U+00A5,U+00A9-00AC,U+00B1,U+00B7,U+00BA-00BB,U+00BF-0113,U+0116-012B,U+012E-0137,U+0139-013E,U+0141-0148,U+014A-014D,U+0150-017E,U+2010,U+2013-2014,U+2018-2019,U+201C-201D,U+2022,U+2026",
+          "outlineOrAdvanceDifferences": {
+            "400": 0,
+            "500": 0,
+            "600": 0
+          }
+        },
+        {
+          "file": "sans-extended.woff2",
+          "servedByDefault": false,
+          "bytes": 3144,
+          "glyphs": 27,
+          "characters": 20,
+          "axes": {
+            "wght": [
+              400.0,
+              400.0,
+              700.0
+            ]
+          },
+          "features": {
+            "GSUB": [],
+            "GPOS": []
+          },
+          "unicodeRange": "U+00A3-00A4,U+00A6-00A8,U+00AE-00B0,U+00B2-00B6,U+00B8-00B9,U+00BC-00BE,U+20AC,U+2192",
+          "declaredUnicodeRange": "U+00A3-00A4,U+00A6-00A8,U+00AE-00B0,U+00B2-00B6,U+00B8-00B9,U+00BC-00BE,U+20AC,U+2192",
+          "outlineOrAdvanceDifferences": {
+            "400": 0,
+            "500": 0,
+            "600": 0
+          }
+        }
+      ],
+      "compatibilityMappings": {
+        "U+2010": "U+002D"
+      }
+    },
+    {
+      "source": "src/assets/fonts/Geist/GeistMono.woff2",
+      "sha256": "339f1c14d3c12846ecd05b2f7c4e4b2ab456cc7256d43613f8d782fb3eef714a",
+      "beforeBytes": 29636,
+      "beforeGlyphs": 618,
+      "beforeAxes": {
+        "wght": [
+          400.0,
+          400.0,
+          700.0
+        ]
+      },
+      "beforeFeatures": {
+        "GSUB": [
+          "aalt",
+          "dnom",
+          "frac",
+          "locl",
+          "numr",
+          "ordn",
+          "sinf",
+          "ss01",
+          "ss02",
+          "ss03",
+          "ss04",
+          "ss06",
+          "ss07",
+          "ss08",
+          "ss09",
+          "ss10",
+          "ss11",
+          "subs",
+          "sups"
+        ],
+        "GPOS": []
+      },
+      "missingLatin": "U+00AD,U+0114-0115,U+012C-012D,U+0132-0133,U+0138,U+013F-0140,U+0149,U+014E-014F,U+017F",
+      "unsupportedUsed": "U+0009-000A,U+00AD,U+2010,U+2318,U+2500,U+2502,U+2514,U+251C,U+25AA,U+25CF,U+25E6,U+2726,U+1F605",
+      "promotedForKerning": "",
+      "files": [
+        {
+          "file": "mono.woff2",
+          "servedByDefault": true,
+          "bytes": 15788,
+          "glyphs": 353,
+          "characters": 315,
+          "axes": {
+            "wght": [
+              400.0,
+              400.0,
+              700.0
+            ]
+          },
+          "features": {
+            "GSUB": [
+              "locl"
+            ],
+            "GPOS": []
+          },
+          "unicodeRange": "U+0020-007E,U+00A0-00AC,U+00AE-0113,U+0116-012B,U+012E-0131,U+0134-0137,U+0139-013E,U+0141-0148,U+014A-014D,U+0150-017E,U+2013-2014,U+2018-2019,U+201C-201D,U+2022,U+2026,U+20AC,U+2192",
+          "declaredUnicodeRange": null,
+          "outlineOrAdvanceDifferences": {
+            "400": 0,
+            "500": 0,
+            "600": 0
+          }
+        },
+        {
+          "file": "mono-core.woff2",
+          "servedByDefault": false,
+          "bytes": 8820,
+          "glyphs": 110,
+          "characters": 106,
+          "axes": {
+            "wght": [
+              400.0,
+              400.0,
+              700.0
+            ]
+          },
+          "features": {
+            "GSUB": [
+              "locl"
+            ],
+            "GPOS": []
+          },
+          "unicodeRange": "U+0020-007E,U+00A0,U+00B7,U+2010,U+2013-2014,U+2018-2019,U+201C-201D,U+2022,U+2026",
+          "declaredUnicodeRange": "U+0020-007E,U+00A0,U+00B7,U+2010,U+2013-2014,U+2018-2019,U+201C-201D,U+2022,U+2026",
+          "outlineOrAdvanceDifferences": {
+            "400": 0,
+            "500": 0,
+            "600": 0
+          }
+        },
+        {
+          "file": "mono-extended.woff2",
+          "servedByDefault": false,
+          "bytes": 11268,
+          "glyphs": 281,
+          "characters": 210,
+          "axes": {
+            "wght": [
+              400.0,
+              400.0,
+              700.0
+            ]
+          },
+          "features": {
+            "GSUB": [
+              "locl"
+            ],
+            "GPOS": []
+          },
+          "unicodeRange": "U+00A1-00AC,U+00AE-00B6,U+00B8-0113,U+0116-012B,U+012E-0131,U+0134-0137,U+0139-013E,U+0141-0148,U+014A-014D,U+0150-017E,U+20AC,U+2192",
+          "declaredUnicodeRange": "U+00A1-00AC,U+00AE-00B6,U+00B8-0113,U+0116-012B,U+012E-0131,U+0134-0137,U+0139-013E,U+0141-0148,U+014A-014D,U+0150-017E,U+20AC,U+2192",
+          "outlineOrAdvanceDifferences": {
+            "400": 0,
+            "500": 0,
+            "600": 0
+          }
+        }
+      ],
+      "compatibilityMappings": {
+        "U+2010": "U+002D"
+      }
+    }
+  ]
+}
