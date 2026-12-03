@@ -19,7 +19,7 @@ Personal portfolio and blog, built with [Astro](https://astro.build) and deploye
 | | |
 |---|---|
 | Framework | Astro 7 |
-| Runtime / Hosting | Cloudflare Workers via `@astrojs/cloudflare` v15 beta and `cf` |
+| Runtime / Hosting | Cloudflare Workers via `@astrojs/cloudflare` v15 beta and `cf` v1 release candidate |
 | Styling | Tailwind CSS v4 (CSS-first, via `@tailwindcss/vite`) |
 | Content | `@astrojs/mdx` + content collections |
 | Language | TypeScript |
@@ -99,7 +99,7 @@ src/
 
 ```bash
 pnpm dev        # Start Astro through cf in the Workers runtime
-pnpm build      # Build to .cloudflare/output/v0/
+pnpm build      # Build to .cloudflare/output/v1/
 pnpm preview    # Preview a completed build in the Workers runtime
 pnpm deploy     # Build and deploy with cf
 pnpm cf-typegen # Regenerate Cloudflare binding types
@@ -116,7 +116,7 @@ Font processing is manual and is never part of `pnpm build`:
 
 ```bash
 pnpm build
-uv run scripts/fonts/optimize.py --rendered-root .cloudflare/output/v0/workers/default/assets
+uv run scripts/fonts/optimize.py --rendered-root .cloudflare/output/v1/workers/default/assets
 pnpm build
 ```
 
@@ -136,7 +136,7 @@ The site uses the Astro Cloudflare adapter. Content pages are prerendered during
 
 For local development, copy `.env.example` to `.dev.vars` and provide the Upstash REST credentials. The adapter prerenders static pages in Cloudflare's `workerd` runtime, and the page-view API runs in the same runtime. After building, `pnpm preview` runs the completed Worker bundle locally in `workerd`.
 
-The migration uses the beta `cf` CLI and Astro Cloudflare adapter v15. The original `wrangler.jsonc` is retained for rollback until the first successful production deployment with `cf`; `cf` ignores it. Remove it after validating that deployment.
+The `cf` v1 release candidate runs Astro's build and validates the Worker bundle and prerendered assets in `.cloudflare/output/v1/`. The original `wrangler.jsonc` is retained for rollback until the first successful production deployment with `cf`. The current build and deploy commands use `cloudflare.config.ts`.
 
 Authenticate with Cloudflare:
 
@@ -144,7 +144,7 @@ Authenticate with Cloudflare:
 pnpm exec cf auth login
 ```
 
-Validate deployment without uploading anything, then deploy. Existing production secrets stay attached to the same Worker:
+Run the dry run through `pnpm exec cf` so Cloudflare receives the `--dry-run` flag. Existing production secrets stay attached to the same Worker:
 
 ```bash
 pnpm exec cf deploy --dry-run
