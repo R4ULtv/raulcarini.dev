@@ -5,20 +5,24 @@ import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import { recapYears } from "../data/recap";
 import { BLOG_CATEGORY_META } from "../lib/blog-meta";
-import { formatMonthLabel } from "../lib/date";
-import { deriveRecapNavigation } from "../lib/recap";
+import { formatCompactDate, formatFullDate, formatMonthLabel } from "../lib/date";
+import { deriveRecapNavigation, formatRecapNumber } from "../lib/recap";
 
 const posts = await getCollection("blog");
 const postBySlug = new Map(posts.map((post) => [post.id, post]));
 const { recaps, firstYear, latestYear, pendingYear } =
     deriveRecapNavigation(recapYears, new Date());
 
-const numberFormatter = new Intl.NumberFormat("en-US");
+interface Metric {
+    label: string;
+    value: number;
+    previous?: number;
+    recordDate?: string;
+}
 
-function formatDelta(current: number, previous: number | undefined) {
-    if (previous === undefined) return "First record";
+function formatDelta(current: number, previous: number) {
     if (current === previous) return "No change";
-    if (previous === 0) return `+${numberFormatter.format(current)}`;
+    if (previous === 0) return `+${formatRecapNumber(current)}`;
 
     const percentage = ((current - previous) / previous) * 100;
     const sign = percentage > 0 ? "+" : "";
@@ -60,12 +64,7 @@ function formatDelta(current: number, previous: number | undefined) {
                 </div>
 
                 <nav aria-label="Choose a recap year">
-                    <ol
-                        class:list={[
-                            "m-0 grid list-none gap-2 p-0 lg:block",
-                            pendingYear ? "grid-cols-4" : "grid-cols-3",
-                        ]}
-                    >
+                    <ol class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(4rem,1fr))] gap-2 p-0 lg:block">
                         {
                             recaps.map(({ year }, index) => (
                                 <li class="lg:border-t lg:border-border">
@@ -129,7 +128,20 @@ function formatDelta(current: number, previous: number | undefined) {
             <div class="min-w-0">
                 {
                     recaps.map((recap, recapIndex) => {
-                        const previous = recaps.at(recapIndex - 1);
+                        const previous = recaps[recapIndex - 1];
+                        const comparisonDate = recap.comparison
+                            ? new Date(recap.comparison.asOf)
+                            : undefined;
+                        const comparisonYear = comparisonDate?.getUTCFullYear() ?? previous?.year;
+                        const previousMetrics = recap.comparison?.metrics
+                            ?? (recap.asOf || previous?.asOf ? undefined : previous?.metrics);
+                        const { blogViews, projectViews } = recap.metrics;
+                        const previousBlogViews = previousMetrics?.blogViews;
+                        const previousProjectViews = previousMetrics?.projectViews;
+                        const hasComparableViews = previousBlogViews != null
+                            && (projectViews === null
+                                ? previousProjectViews == null
+                                : previousProjectViews != null);
                         const highlights = recap.highlightSlugs
                             .map((slug) => postBySlug.get(slug))
                             .filter((post) => post !== undefined)
@@ -139,43 +151,49 @@ function formatDelta(current: number, previous: number | undefined) {
                                     b.data.pubDate.valueOf(),
                             );
 
-                        const metrics = [
+                        const metrics: Metric[] = [
                             {
                                 label: "Active days",
                                 value: recap.metrics.activeDays,
-                                previous: previous?.metrics.activeDays,
+                                previous: previousMetrics?.activeDays,
                             },
                             {
                                 label: "Contributions",
                                 value: recap.metrics.contributions,
-                                previous: previous?.metrics.contributions,
+                                previous: previousMetrics?.contributions,
                             },
                             {
                                 label: "New repositories",
                                 value: recap.metrics.repositories,
-                                previous: previous?.metrics.repositories,
+                                previous: previousMetrics?.repositories,
                             },
                             {
                                 label: "Published posts",
                                 value: recap.metrics.blogPosts,
-                                previous: previous?.metrics.blogPosts,
+                                previous: previousMetrics?.blogPosts,
                             },
                             {
                                 label: "Stars received",
                                 value: recap.metrics.stars,
-                                previous: previous?.metrics.stars,
-                            },
-                            {
-                                label: "Recorded views",
-                                value:
-                                    recap.metrics.projectViews +
-                                    recap.metrics.blogViews,
-                                previous: previous
-                                    ? previous.metrics.projectViews +
-                                      previous.metrics.blogViews
-                                    : undefined,
+                                previous: previousMetrics?.stars,
                             },
                         ];
+
+                        if (recap.searchRecord) {
+                            metrics.push({
+                                label: "Google Search clicks",
+                                value: recap.searchRecord.clicks,
+                                recordDate: recap.searchRecord.date,
+                            });
+                        } else if (blogViews !== null) {
+                            metrics.push({
+                                label: projectViews === null ? "Blog views" : "Recorded views",
+                                value: blogViews + (projectViews ?? 0),
+                                previous: hasComparableViews
+                                    ? previousBlogViews + (previousProjectViews ?? 0)
+                                    : undefined,
+                            });
+                        }
 
                         return (
                             <article
@@ -213,11 +231,28 @@ function formatDelta(current: number, previous: number | undefined) {
                                         >
                                             Year in numbers
                                         </h3>
-                                        <p class="m-0 font-mono text-[0.625rem] text-muted-foreground">
-                                            {previous
-                                                ? `Compared with ${previous.year}`
-                                                : "Starting point"}
-                                        </p>
+                                        {recap.asOf ? (
+                                            <p class="m-0 text-right font-mono text-[0.625rem] text-muted-foreground">
+                                                As of{" "}
+                                                <time datetime={recap.asOf}>
+                                                    {formatFullDate(new Date(recap.asOf))}
+                                                </time>
+                                                {comparisonDate && recap.comparison && (
+                                                    <span class="block">
+                                                        Compared with{" "}
+                                                        <time datetime={recap.comparison.asOf}>
+                                                            {formatCompactDate(comparisonDate)}
+                                                        </time>
+                                                    </span>
+                                                )}
+                                            </p>
+                                        ) : (previousMetrics || !previous) && (
+                                            <p class="m-0 font-mono text-[0.625rem] text-muted-foreground">
+                                                {previousMetrics
+                                                    ? `Compared with ${comparisonYear}`
+                                                    : "Starting point"}
+                                            </p>
+                                        )}
                                     </div>
                                     <dl
                                         class="m-0 grid grid-cols-2 border-t border-border sm:grid-cols-3"
@@ -239,24 +274,52 @@ function formatDelta(current: number, previous: number | undefined) {
                                                         {metric.label}
                                                     </dt>
                                                     <dd class="mt-1 mb-0 font-mono text-xl font-medium tracking-[-0.03em] tabular-nums">
-                                                        {numberFormatter.format(
+                                                        {formatRecapNumber(
                                                             metric.value,
+                                                            metric.recordDate !== undefined,
                                                         )}
                                                     </dd>
-                                                    <span class="mt-0.5 block font-mono text-[0.625rem] text-muted-foreground tabular-nums">
-                                                        {formatDelta(
-                                                            metric.value,
-                                                            metric.previous,
-                                                        )}
-                                                        {previous
-                                                            ? ` from ${previous.year}`
-                                                            : ""}
-                                                    </span>
+                                                    {metric.recordDate ? (
+                                                        <dd class="mt-0.5 mb-0 font-mono text-[0.625rem] text-muted-foreground">
+                                                            Record on{" "}
+                                                            <time datetime={metric.recordDate}>
+                                                                {formatCompactDate(new Date(metric.recordDate))}
+                                                            </time>
+                                                        </dd>
+                                                    ) : metric.previous !== undefined ? (
+                                                        <dd class="mt-0.5 mb-0 font-mono text-[0.625rem] text-muted-foreground tabular-nums">
+                                                            {comparisonDate
+                                                                ? `${formatRecapNumber(metric.previous)} in ${comparisonYear} · ${formatDelta(metric.value, metric.previous)}`
+                                                                : `${formatDelta(metric.value, metric.previous)} from ${comparisonYear}`}
+                                                        </dd>
+                                                    ) : !recap.asOf && !previous && (
+                                                        <dd class="mt-0.5 mb-0 font-mono text-[0.625rem] text-muted-foreground">
+                                                            First record
+                                                        </dd>
+                                                    )}
                                                 </div>
                                             ))
                                         }
                                     </dl>
+                                    {recap.metricsNote && (
+                                        <p class="mb-0 mt-3 text-xs leading-relaxed text-muted-foreground">
+                                            {recap.metricsNote}
+                                        </p>
+                                    )}
                                 </section>
+
+                                {recap.projectHighlight && (
+                                    <section class="mt-8 border-y border-border py-4">
+                                        <h3 class="m-0 text-sm font-medium">
+                                            <a class="underline decoration-border-strong underline-offset-4 hover:decoration-foreground" href={recap.projectHighlight.href}>
+                                                {recap.projectHighlight.title}
+                                            </a>
+                                        </h3>
+                                        <p class="mb-0 mt-1 text-sm leading-relaxed text-muted-foreground">
+                                            {recap.projectHighlight.summary}
+                                        </p>
+                                    </section>
+                                )}
 
                                 <section
                                     class="mt-9"

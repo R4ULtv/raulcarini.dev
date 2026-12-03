@@ -1,19 +1,35 @@
-export type RecapMetricKey =
-  | "activeDays"
-  | "contributions"
-  | "repositories"
-  | "stars"
-  | "blogPosts"
-  | "blogViews"
-  | "websites"
-  | "projectViews";
+interface RecapMetrics {
+  activeDays: number;
+  contributions: number;
+  repositories: number;
+  stars: number;
+  blogPosts: number;
+  blogViews: number | null;
+  websites: number | null;
+  projectViews: number | null;
+}
 
 export interface RecapYear {
   year: number;
+  asOf?: string;
   thesis: string;
   reflection: string;
   topLanguage: string;
-  metrics: Record<RecapMetricKey, number>;
+  metrics: RecapMetrics;
+  comparison?: {
+    asOf: string;
+    metrics: Partial<RecapMetrics>;
+  };
+  searchRecord?: {
+    clicks: number;
+    date: string;
+  };
+  metricsNote?: string;
+  projectHighlight?: {
+    title: string;
+    summary: string;
+    href: string;
+  };
   highlightSlugs: string[];
 }
 
@@ -83,6 +99,55 @@ export const recapYears: RecapYear[] = [
       "ui-components",
       "lazypr",
       "polar-better-stripe-alternative",
+    ],
+  },
+  {
+    year: 2026,
+    asOf: "2026-12-03",
+    thesis: "Rail Radar found its audience.",
+    reflection:
+      "I launched Rail Radar in January and moved it to TanStack Start and Cloudflare as more people started using it to check their trains. I rebuilt this site with Astro, wrote gflick and Receive in Rust, and made svgw for editing SVGs in the browser.",
+    topLanguage: "TypeScript",
+    metrics: {
+      activeDays: 266,
+      contributions: 2_173,
+      repositories: 8,
+      stars: 15,
+      blogPosts: 10,
+      blogViews: null,
+      websites: null,
+      projectViews: null,
+    },
+    comparison: {
+      asOf: "2025-12-03",
+      metrics: {
+        activeDays: 251,
+        contributions: 1_797,
+        repositories: 12,
+        stars: 34,
+        blogPosts: 18,
+      },
+    },
+    searchRecord: {
+      clicks: 11_000,
+      date: "2026-11-29",
+    },
+    metricsNote:
+      "The active-day count includes activity from another GitHub account. New repositories exclude forks, and stars are those still present on public repositories. TypeScript led by commits grouped by each repository’s primary language.",
+    projectHighlight: {
+      title: "Rail Radar’s October traffic report",
+      summary:
+        "184,209 station visits across 14 countries from July 24 to October 24, after excluding a confirmed bot incident.",
+      href: "https://www.railradar24.com/report/2026-10-24",
+    },
+    highlightSlugs: [
+      "rail-radar",
+      "rewriting-my-website-in-astro",
+      "rail-radar-six-months-later",
+      "rewriting-rail-radar-with-tanstack-start",
+      "gflick",
+      "receive",
+      "svgw",
     ],
   },
 ];

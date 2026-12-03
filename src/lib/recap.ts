@@ -10,6 +10,13 @@ export interface RecapNavigation<T extends RecapRecord> {
   pendingYear: number | undefined;
 }
 
+const numberFormatter = new Intl.NumberFormat("en-US");
+const compactNumberFormatter = new Intl.NumberFormat("en-US", { notation: "compact" });
+
+export function formatRecapNumber(value: number, compact = false): string {
+  return (compact ? compactNumberFormatter : numberFormatter).format(value);
+}
+
 export function deriveRecapNavigation<T extends RecapRecord>(
   records: readonly T[],
   now: Date,
